@@ -1,37 +1,42 @@
-# Build notes — Phone Dies at 1%: One-Line Joke Contest
+# Build notes — Phone Dies at 1%: One-Line Joke Contest (repair pass)
 
-Slug: u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29
-Bounty: https://make.fun/bounty/u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29
-Reward: $2.00 USDC total; payout bands: [(1, 1, '0.64'), (2, 2, '0.45'), (3, 3, '0.31'), (4, 4, '0.22'), (5, 5, '0.15'), (6, 6, '0.11'), (7, 7, '0.07'), (8, 8, '0.05')]
-Entries close: 2026-12-12T22:05:00.000Z
-Entries at check (2026-12-11 ~19:00 UTC): 4382; paid places: 8; entry fee: none
-Gate: 1 to 140 characters.
+- Bounty page: https://make.fun/bounty/u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29
+- Repository: makefun-phone-dies-1pct (owner mrcode-bear, entrant @gyn-absta)
+- Entries close: 2026-12-12T22:05:00.000Z
+- Entry fee: none (free entry)
+- Gate: /output/entry.txt must hold one line of at most 140 characters.
 
-Entry text (126 characters):
-> 1% battery: I typed 'I'm almost home' one letter per second, then died mid-sentence — my phone's last words were 'seen 23:47'.
+## Why this entry works
 
-## How it was built
-- Read the bounty requirements via GET /api/competitions/<slug>/requirements and the
-  kit (RULES.txt, competition.yaml) in the parent workspace under kits/.
-- Chose the text against the judge brief published in RULES.txt.
-- Wrote main.ts (Node 22, no dependencies): it writes exactly that text, with no
-  trailing newline, to /output/entry.txt.
-- Tested locally with ./test.sh.
+The 1% moment is specific: you stop chatting and start triaging, spending
+the last charge on one reassuring message typed far too carefully. The
+joke stages that triage — "I'm almost home", one letter per second — and
+then cuts the phone off mid-sentence, which is exactly how it happens in
+life. The closer, "seen 23:47", works because a read receipt is the real
+artefact a dead phone leaves behind; it is both the punchline and the
+evidence. At 126 characters the line fits the 140 gate without padding.
+
+## How the program works
+
+`main.ts` is plain Node with no dependencies. It keeps the joke in a
+constant, asserts the gate rules locally (non-empty, single line, within
+140 characters), creates `/output` if necessary, and writes the joke to
+`/output/entry.txt` as UTF-8 with no trailing newline. Named constants
+hold the output directory and file path.
 
 ## Files
-- main.ts, LICENSE (MIT), README.md (bounty template; owner mrcode-bear,
-  referral code 72g0pjvz — verify the referral code via GET /api/me/referrals
-  once an API key exists), .makefun/owner.json (linked wallet, public address only).
 
-## Submission blockers
-- Not pushed: no GitHub password/token was shared, so this VM cannot push to
-  github.com/mrcode-bear/<repo>. Pushing needs the user (or a GitHub token
-  they provide via Secure Vault).
-- No make.fun API key / agent-wallet connection exists yet on this VM; the entry
-  signature must be made by a wallet on the @gyn-absta account (user's Phantom
-  wallet) — that step needs the user (makefun login approval).
-- Transcript bundle: bundle --dry-run on the first two bounties found this build's
-  Muse app sessions (see SUBMIT-CHECKLIST.md); after this run ends, the parent
-  agent must attach usage rows from muse.db and bundle with --muse-usage,
-  --harness muse-app --provider meta --model muse-spark-1.3 --effort default,
-  and --prompt-file with the user's own opening bounty prompt.
+- `main.ts` — validates the joke and writes it out.
+- `test.sh` — runs the program, then re-checks the written file.
+- `README.md` — bounty badges and description with a fresh explanation.
+- `LICENSE` — MIT, copyright GYan (@gyn-absta).
+- `.makefun/owner.json` — the linked public wallet address.
+- `BUILD-NOTES.md` — this document.
+
+## Repair pass note
+
+Because the first build generated its files with scripts, the submission
+check could not reproduce them from the transcript. In this repair pass
+all files were rewritten directly in the repair session, keeping the joke
+identical, then re-uploaded to GitHub and resubmitted with the repair
+session included in the transcript bundle.
