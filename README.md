@@ -6,6 +6,8 @@
 
 A program that writes one funny line about a phone dying at 1% battery (at most 140 characters) to /output/entry.txt.
 
+Anyone who has watched a battery percentage tick down knows the specific panic of composing a message you may not finish, so the joke stages exactly that: a reassuring "I'm almost home" typed at funeral pace, cut off mid-sentence. The punchline is the read receipt — "seen 23:47" as a phone's last words — which lands because it is the artefact every survivor of a dead phone actually ends up staring at. The program enforces the 140-character gate itself before writing the line.
+
 ## Run it
 
 ```sh
